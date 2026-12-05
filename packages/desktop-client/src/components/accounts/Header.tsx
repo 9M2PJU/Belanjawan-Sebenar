@@ -36,7 +36,6 @@ import type {
 import { format as formatDate } from 'date-fns';
 
 import { isAccountFailedSync } from '#accounts/syncStatus';
-import { AnimatedRefresh } from '#components/AnimatedRefresh';
 import { Search } from '#components/common/Search';
 import { FilterButton } from '#components/filters/FiltersMenu';
 import { FiltersStack } from '#components/filters/FiltersStack';
@@ -49,7 +48,6 @@ import { useLocale } from '#hooks/useLocale';
 import { useLocalPref } from '#hooks/useLocalPref';
 import { useSplitsExpanded } from '#hooks/useSplitsExpanded';
 import { useSyncedPref } from '#hooks/useSyncedPref';
-import { useSyncServerStatus } from '#hooks/useSyncServerStatus';
 
 import type { TableRef } from './Account';
 import { Balances } from './Balance';
@@ -94,7 +92,6 @@ type AccountHeaderProps = {
   >['onToggleExtraBalances'];
   onSaveName: AccountNameFieldProps['onSaveName'];
   saveNameError: AccountNameFieldProps['saveNameError'];
-  onSync: () => void;
   onImport: () => void;
   onMenuSelect: AccountMenuProps['onMenuSelect'];
   onReconcile: ComponentProps<typeof ReconcileMenu>['onReconcile'];
@@ -161,7 +158,6 @@ export function AccountHeader({
   onToggleExtraBalances,
   onSaveName,
   saveNameError,
-  onSync,
   onImport,
   onMenuSelect,
   onReconcile,
@@ -190,9 +186,6 @@ export function AccountHeader({
   const searchInput = useRef<HTMLInputElement>(null);
   const reconcileRef = useRef(null);
   const splitsExpanded = useSplitsExpanded();
-  const syncServerStatus = useSyncServerStatus();
-  const isUsingServer = syncServerStatus !== 'no-server';
-  const isServerOffline = syncServerStatus === 'offline';
   const [_, setExpandSplitsPref] = useLocalPref('expand-splits');
   const [showNetWorthChartPref, _setShowNetWorthChartPref] = useSyncedPref(
     `show-account-${accountId}-net-worth-chart`,
@@ -201,12 +194,6 @@ export function AccountHeader({
 
   const dateFormat = useDateFormat() || 'MM/dd/yyyy';
   const locale = useLocale();
-
-  let canSync = !!(account?.account_id && isUsingServer);
-  if (!account) {
-    // All accounts - check for any syncable account
-    canSync = !!accounts.find(account => !!account.account_id) && isUsingServer;
-  }
 
   // Only show the ability to make linked transfers on multi-account views.
   const showMakeTransfer = !account;
@@ -260,16 +247,6 @@ export function AccountHeader({
       scopes: ['app'],
     },
     [onImport],
-  );
-  useHotkeys(
-    'ctrl+b, cmd+b, meta+b',
-    () => onSync(),
-    {
-      enabled: canSync && !isServerOffline,
-      preventDefault: true,
-      scopes: ['app'],
-    },
-    [onSync],
   );
 
   return (
@@ -333,25 +310,6 @@ export function AccountHeader({
           />
         </View>
         <SpaceBetween gap={10} style={{ marginTop: 12 }}>
-          {canSync && (
-            <Button
-              variant="bare"
-              onPress={onSync}
-              isDisabled={isServerOffline}
-            >
-              <AnimatedRefresh
-                width={13}
-                height={13}
-                animating={
-                  account
-                    ? accountsSyncing.includes(account.id)
-                    : accountsSyncing.length > 0
-                }
-              />{' '}
-              {isServerOffline ? t('Bank Sync Offline') : t('Bank Sync')}
-            </Button>
-          )}
-
           {account && !account.closed && (
             <Button variant="bare" onPress={onImport}>
               <SvgDownloadThickBottom
@@ -504,7 +462,6 @@ export function AccountHeader({
                   <Dialog>
                     <AccountMenu
                       account={account}
-                      canSync={canSync}
                       showNetWorthChart={showNetWorthChart}
                       isSorted={isSorted}
                       showReconciled={showReconciled}
@@ -728,14 +685,11 @@ function AccountNameField({
 
 type AccountMenuProps = {
   account: AccountEntity;
-  canSync: boolean;
   showNetWorthChart: boolean;
   showReconciled: boolean;
   isSorted: boolean;
   onMenuSelect: (
     item:
-      | 'link'
-      | 'unlink'
       | 'close'
       | 'reopen'
       | 'export'
@@ -749,14 +703,12 @@ type AccountMenuProps = {
 
 function AccountMenu({
   account,
-  canSync,
   showNetWorthChart,
   showReconciled,
   isSorted,
   onMenuSelect,
 }: AccountMenuProps) {
   const { t } = useTranslation();
-  const syncServerStatus = useSyncServerStatus();
   const newSidebarUIEnabled = useFeatureFlag('newSidebarUI');
 
   return (
@@ -799,24 +751,6 @@ function AccountMenu({
             : t('Show reconciled transactions'),
         },
         { name: 'export', text: t('Export') },
-        ...(account && !account.closed
-          ? canSync
-            ? [
-                {
-                  name: 'unlink',
-                  text: t('Unlink account'),
-                } as const,
-              ]
-            : syncServerStatus === 'online'
-              ? [
-                  {
-                    name: 'link',
-                    text: t('Link account'),
-                  } as const,
-                ]
-              : []
-          : []),
-
         ...(account.closed
           ? [{ name: 'reopen', text: t('Reopen account') } as const]
           : [{ name: 'close', text: t('Close account') } as const]),

@@ -53,7 +53,6 @@ describe('SettingsNav', () => {
       '/settings/payees',
       '/settings/tags',
       '/settings/rules',
-      '/settings/bank-sync',
       '/settings/advanced',
       '/settings/experimental',
     ]);
@@ -75,7 +74,6 @@ describe('SettingsNav', () => {
       '/settings/schedules',
       '/settings/tags',
       '/settings/rules',
-      '/settings/bank-sync',
       '/settings/advanced',
       '/settings/experimental',
     ]);
@@ -86,16 +84,6 @@ describe('SettingsNav', () => {
 
     expect(
       screen.queryByRole('link', { name: 'Reports' }),
-    ).not.toBeInTheDocument();
-  });
-
-  it('hides bank sync without a server', () => {
-    vi.mocked(useSyncServerStatus).mockReturnValue('no-server');
-
-    renderNav('/settings');
-
-    expect(
-      screen.queryByRole('link', { name: 'Bank Sync' }),
     ).not.toBeInTheDocument();
   });
 

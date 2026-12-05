@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 
 import { AccountPage } from './account-page';
-import { BankSyncPage } from './bank-sync-page';
 import { BudgetPage } from './budget-page';
 import { PayeesPage } from './payees-page';
 import { ReportsPage } from './reports-page';
@@ -111,13 +110,6 @@ export class Navigation {
     await settingsPage.goToSection('Payees');
 
     return new PayeesPage(this.page);
-  }
-
-  async goToBankSyncPage() {
-    const settingsPage = await this.goToSettingsPage();
-    await settingsPage.goToSection('Bank Sync');
-
-    return new BankSyncPage(this.page);
   }
 
   async goToSettingsPage() {

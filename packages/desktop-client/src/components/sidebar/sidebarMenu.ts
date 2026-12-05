@@ -5,7 +5,6 @@ export const SIDEBAR_MENU_ITEM_IDS = [
   'payees',
   'tags',
   'rules',
-  'bank-sync',
 ] as const;
 
 export type SidebarMenuItemId = (typeof SIDEBAR_MENU_ITEM_IDS)[number];
@@ -20,7 +19,6 @@ const SETTINGS_SECTION_IDS = [
   'payees',
   'tags',
   'rules',
-  'bank-sync',
 ] as const;
 
 export type SettingsSectionId = (typeof SETTINGS_SECTION_IDS)[number];

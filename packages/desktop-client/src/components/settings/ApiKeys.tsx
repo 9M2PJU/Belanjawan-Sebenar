@@ -100,11 +100,6 @@ export function ApiKeys({ fileId }: { fileId: string }) {
                   >
                     {key.name}
                   </Text>
-                  {key.permissions?.includes('bank-sync-global') && (
-                    <Text style={{ color: theme.pageTextLight }}>
-                      <Trans>Shared bank sync allowed</Trans>
-                    </Text>
-                  )}
                 </View>
                 <Button
                   aria-label={t('Revoke {{name}}', { name: key.name })}

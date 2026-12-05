@@ -3,7 +3,6 @@ import type { Locator, Page } from '@playwright/test';
 
 import { MobileAccountPage } from './mobile-account-page';
 import { MobileAccountsPage } from './mobile-accounts-page';
-import { MobileBankSyncPage } from './mobile-bank-sync-page';
 import { MobileBudgetPage } from './mobile-budget-page';
 import { MobilePayeesPage } from './mobile-payees-page';
 import { MobileReportsPage } from './mobile-reports-page';
@@ -201,15 +200,6 @@ export class MobileNavigation {
     const rulesPage = new MobileRulesPage(this.page);
     await rulesPage.waitFor();
     return rulesPage;
-  }
-
-  async goToBankSyncPage() {
-    const settingsPage = await this.goToSettingsPage();
-    await settingsPage.goToSection('Bank Sync');
-
-    const bankSyncPage = new MobileBankSyncPage(this.page);
-    await bankSyncPage.waitFor();
-    return bankSyncPage;
   }
 
   async goToSettingsPage() {

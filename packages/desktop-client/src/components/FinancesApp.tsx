@@ -12,7 +12,6 @@ import * as undo from '@actual-app/core/platform/client/undo';
 import { getLatestAppVersion, sync } from '#app/appSlice';
 import { ProtectedRoute } from '#auth/ProtectedRoute';
 import { Permissions } from '#auth/types';
-import { useAutomaticBankSync } from '#hooks/useAutomaticBankSync';
 import { useGlobalPref } from '#hooks/useGlobalPref';
 import { useLocalPref } from '#hooks/useLocalPref';
 import { useMetaThemeColor } from '#hooks/useMetaThemeColor';
@@ -24,13 +23,11 @@ import { useDispatch, useSelector } from '#redux';
 
 import { UserAccessPage } from './admin/UserAccess/UserAccessPage';
 import { UserDirectoryPage } from './admin/UserDirectory/UserDirectoryPage';
-import { BankSyncStatus } from './BankSyncStatus';
 import { CommandBar } from './CommandBar';
 import { ContextMenu } from './ContextMenu';
 import { EnableBankingCallback } from './EnableBankingCallback';
 import { FeatureErrorFallback } from './FeatureErrorFallback';
 import { GlobalKeys } from './GlobalKeys';
-import { MobileBankSyncAccountEditPage } from './mobile/banksync/MobileBankSyncAccountEditPage';
 import { MobileNavTabs } from './mobile/MobileNavTabs';
 import { TransactionEdit } from './mobile/transactions/TransactionEdit';
 import { NotificationsPage } from './news/NotificationsPage';
@@ -118,7 +115,6 @@ export function FinancesApp() {
 
   const multiuserEnabled = useMultiuserEnabled();
 
-  useAutomaticBankSync();
   useNewsNotification();
 
   const init = useEffectEvent(() => {
@@ -271,7 +267,6 @@ export function FinancesApp() {
                     }}
                   />
                   <Notifications />
-                  <BankSyncStatus />
                   {isNarrowWidth && <MobilePageHeaderSlot />}
 
                   <Routes>
@@ -345,19 +340,6 @@ export function FinancesApp() {
                       }
                     />
                     <Route
-                      path="/bank-sync/account/:accountId/edit"
-                      element={
-                        <ErrorBoundary
-                          FallbackComponent={FeatureErrorFallback}
-                          resetKeys={[location.pathname]}
-                        >
-                          <WideNotSupported redirectTo="/settings/bank-sync">
-                            <MobileBankSyncAccountEditPage />
-                          </WideNotSupported>
-                        </ErrorBoundary>
-                      }
-                    />
-                    <Route
                       path="/payees"
                       element={
                         <SidebarMenuRoute id="payees">
@@ -405,19 +387,6 @@ export function FinancesApp() {
                             resetKeys={[location.pathname]}
                           >
                             <NarrowAlternate name="Rules" />
-                          </ErrorBoundary>
-                        </SidebarMenuRoute>
-                      }
-                    />
-                    <Route
-                      path="/bank-sync"
-                      element={
-                        <SidebarMenuRoute id="bank-sync">
-                          <ErrorBoundary
-                            FallbackComponent={FeatureErrorFallback}
-                            resetKeys={[location.pathname]}
-                          >
-                            <NarrowAlternate name="BankSync" />
                           </ErrorBoundary>
                         </SidebarMenuRoute>
                       }
@@ -477,19 +446,6 @@ export function FinancesApp() {
                               resetKeys={[location.pathname]}
                             >
                               <NarrowAlternate name="Rules" />
-                            </ErrorBoundary>
-                          </SidebarMenuRoute>
-                        }
-                      />
-                      <Route
-                        path="bank-sync"
-                        element={
-                          <SidebarMenuRoute id="bank-sync" isInSettings>
-                            <ErrorBoundary
-                              FallbackComponent={FeatureErrorFallback}
-                              resetKeys={[location.pathname]}
-                            >
-                              <NarrowAlternate name="BankSync" />
                             </ErrorBoundary>
                           </SidebarMenuRoute>
                         }

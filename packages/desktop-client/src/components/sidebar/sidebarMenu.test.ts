@@ -16,7 +16,6 @@ describe('parseSidebarMenuItems', () => {
       { id: 'payees', hidden: true },
       { id: 'tags', hidden: true },
       { id: 'rules', hidden: true },
-      { id: 'bank-sync', hidden: true },
     ]);
   });
 
@@ -34,7 +33,6 @@ describe('parseSidebarMenuItems', () => {
       { id: 'schedules', hidden: true },
       { id: 'tags', hidden: true },
       { id: 'rules', hidden: false },
-      { id: 'bank-sync', hidden: true },
     ];
 
     expect(parseSidebarMenuItems(JSON.stringify(saved))).toEqual(saved);
@@ -53,7 +51,7 @@ describe('parseSidebarMenuItems', () => {
     expect(items.filter(item => item.id === 'reports')).toEqual([
       { id: 'reports', hidden: false },
     ]);
-    expect(items).toHaveLength(7);
+    expect(items).toHaveLength(6);
   });
 
   it('inserts missing pages at their default position', () => {
@@ -71,7 +69,6 @@ describe('parseSidebarMenuItems', () => {
       'payees',
       'tags',
       'rules',
-      'bank-sync',
     ]);
     expect(items.find(item => item.id === 'reports')?.hidden).toBe(false);
     expect(items.find(item => item.id === 'payees')?.hidden).toBe(true);
@@ -142,7 +139,6 @@ describe('isSettingsSectionOnMobile', () => {
     expect(isSettingsSectionOnMobile('schedules')).toBe(false);
     expect(isSettingsSectionOnMobile('tags')).toBe(true);
     expect(isSettingsSectionOnMobile('payees')).toBe(true);
-    expect(isSettingsSectionOnMobile('bank-sync')).toBe(true);
   });
 });
 
