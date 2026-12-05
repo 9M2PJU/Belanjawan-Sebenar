@@ -34,19 +34,15 @@ Tabung Kecemasan, ASB / ASNB, Tabung Haji, KWSP, Saham & Unit Amanah, Emas, Pela
 
 Kategori ini disimpan dalam templat `packages/loot-core/default-db.sqlite` dan `packages/loot-core/src/mocks/files/default-budget-template/db.sqlite`.
 
-## Bank Sync
+## Import Penyata Bank
 
-Actual menyokong penyegerakan bank melalui penyedia serantau:
+Penyegerakan bank (Bank Sync) telah dikeluarkan daripada fork ini. Semua akaun dan pendapatan dimasukkan secara manual atau melalui import penyata bank.
 
-| Penyedia | Rantau |
-|---|---|
-| GoCardless | Eropah |
-| Enable Banking | Eropah (PSD2) |
-| SimpleFIN | Amerika Utara |
-| Pluggy.ai | Brazil |
-| Akahu | New Zealand |
+- Masukkan transaksi secara manual dalam akaun setempat.
+- Import fail CSV, XLSX, OFX/QFX, atau QIF yang dimuat turun daripada portal perbankan internet Malaysia.
+- Gunakan peraturan untuk mengkategorikan transaksi secara automatik selepas import.
 
-Tiada penyedia yang disokong secara lalai yang meliputi bank Malaysia. Untuk pengguna Malaysia, gunakan **Import Penyata Bank** dengan fail CSV, XLSX, OFX/QFX, atau QIF yang dimuat turun daripada portal bank. Jangan masukkan kata laluan perbankan internet ke dalam aplikasi.
+Jangan masukkan kata laluan perbankan internet ke dalam aplikasi.
 
 ## Pemasangan dengan Docker
 
