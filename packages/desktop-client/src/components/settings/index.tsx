@@ -233,6 +233,10 @@ export function SettingsIndex() {
   const [budgetName] = useMetadataPref('budgetName');
   const dispatch = useDispatch();
   const serverUrl = useServerURL();
+  const userData = useSelector(state => state.user.data);
+  // `serverUrl` can still be empty when the app opens straight into a saved
+  // budget, so fall back to the login method from the validated session.
+  const isLoggedIn = Boolean(serverUrl || userData?.loginMethod);
 
   if (!isNarrowWidth) {
     return <Navigate to="/settings/general" replace />;
@@ -273,7 +277,7 @@ export function SettingsIndex() {
             <Trans>Switch file</Trans>
           </Button>
         </View>
-        {serverUrl && (
+        {isLoggedIn && (
           <SettingsGroup title={t('Account')}>
             <SettingsRow
               title={t('Sign out')}
