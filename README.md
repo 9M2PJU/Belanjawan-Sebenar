@@ -9,6 +9,7 @@ Belanjawan Sebenar ialah alat kewangan peribadi setempat yang mengutamakan priva
 Projek ini ialah fork daripada [Actual Budget](https://github.com/actualbudget/actual) yang diterjemah dan disesuaikan untuk pengguna Malaysia, dengan **Bahasa Melayu sebagai bahasa lalai**.
 
 - Repositori: https://github.com/9M2PJU/Belanjawan-Sebenar
+- Instance langsung: https://budget.hamradio.my
 - Imej Docker: `ghcr.io/9m2pju/belanjawan-sebenar:latest`
 - Lesen: MIT
 
