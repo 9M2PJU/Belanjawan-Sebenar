@@ -10019,51 +10019,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"belanjawan-sebenar@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "belanjawan-sebenar@workspace:."
-  dependencies:
-    "@monorepo-utils/workspaces-to-typescript-project-references": "npm:^2.11.0"
-    "@octokit/rest": "npm:^22.0.1"
-    "@types/node": "npm:^22.20.5"
-    "@types/prompts": "npm:^2.4.9"
-    "@typescript/native-preview": "npm:beta"
-    "@yarnpkg/types": "npm:^4.0.1"
-    eslint: "npm:^10.12.0"
-    eslint-plugin-perfectionist: "npm:^5.12.1"
-    eslint-plugin-typescript-paths: "npm:^0.0.33"
-    glob-hasher-linux-arm64-gnu: "npm:1.4.2"
-    husky: "npm:^9.1.7"
-    knip: "npm:^6.41.0"
-    lage: "npm:^2.17.0"
-    minimatch: "npm:^10.2.6"
-    nano-staged: "npm:^1.0.2"
-    npm-run-all: "npm:^4.1.5"
-    oxfmt: "npm:^0.80.0"
-    oxlint: "npm:^1.95.0"
-    p-limit: "npm:^7.3.3"
-    prompts: "npm:^2.4.2"
-    tsrs: "npm:^7.1.0-beta.tsrs3"
-    typescript: "npm:^6.0.3"
-    vitest: "npm:^5.0.4"
-  dependenciesMeta:
-    argon2:
-      built: true
-    bcrypt:
-      built: true
-    better-sqlite3:
-      built: false
-    electron:
-      built: true
-    esbuild:
-      built: true
-    glob-hasher-linux-arm64-gnu:
-      optional: true
-    sharp:
-      built: true
-  languageName: unknown
-  linkType: soft
-
 "address@npm:^2.0.1":
   version: 2.0.3
   resolution: "address@npm:2.0.3"
@@ -10845,6 +10800,51 @@ __metadata:
   checksum: 10/9fd52bc0c3cca0fb115e04dacbeeaacff38fa23e1af725d62392254c31ef433b15da60efcba61552e44d64e26f25ea259f72dba005115924389e88d2fd56e19f
   languageName: node
   linkType: hard
+
+"belanjawan-sebenar@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "belanjawan-sebenar@workspace:."
+  dependencies:
+    "@monorepo-utils/workspaces-to-typescript-project-references": "npm:^2.11.0"
+    "@octokit/rest": "npm:^22.0.1"
+    "@types/node": "npm:^22.20.5"
+    "@types/prompts": "npm:^2.4.9"
+    "@typescript/native-preview": "npm:beta"
+    "@yarnpkg/types": "npm:^4.0.1"
+    eslint: "npm:^10.12.0"
+    eslint-plugin-perfectionist: "npm:^5.12.1"
+    eslint-plugin-typescript-paths: "npm:^0.0.33"
+    glob-hasher-linux-arm64-gnu: "npm:1.4.2"
+    husky: "npm:^9.1.7"
+    knip: "npm:^6.41.0"
+    lage: "npm:^2.17.0"
+    minimatch: "npm:^10.2.6"
+    nano-staged: "npm:^1.0.2"
+    npm-run-all: "npm:^4.1.5"
+    oxfmt: "npm:^0.80.0"
+    oxlint: "npm:^1.95.0"
+    p-limit: "npm:^7.3.3"
+    prompts: "npm:^2.4.2"
+    tsrs: "npm:^7.1.0-beta.tsrs3"
+    typescript: "npm:^6.0.3"
+    vitest: "npm:^5.0.4"
+  dependenciesMeta:
+    argon2:
+      built: true
+    bcrypt:
+      built: true
+    better-sqlite3:
+      built: false
+    electron:
+      built: true
+    esbuild:
+      built: true
+    glob-hasher-linux-arm64-gnu:
+      optional: true
+    sharp:
+      built: true
+  languageName: unknown
+  linkType: soft
 
 "better-sqlite3@npm:^13.0.3":
   version: 13.0.3
