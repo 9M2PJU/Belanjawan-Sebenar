@@ -10019,9 +10019,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"actual@workspace:.":
+"belanjawan-sebenar@workspace:.":
   version: 0.0.0-use.local
-  resolution: "actual@workspace:."
+  resolution: "belanjawan-sebenar@workspace:."
   dependencies:
     "@monorepo-utils/workspaces-to-typescript-project-references": "npm:^2.11.0"
     "@octokit/rest": "npm:^22.0.1"
