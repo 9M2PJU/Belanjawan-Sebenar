@@ -28,6 +28,7 @@ import { useMetadataPref } from '#hooks/useMetadataPref';
 import { useSyncedPref } from '#hooks/useSyncedPref';
 import { loadPrefs, saveSyncedPrefs } from '#prefs/prefsSlice';
 import { useDispatch, useSelector } from '#redux';
+import { signOut } from '#users/usersSlice';
 
 import { ApiKeys } from './ApiKeys';
 import { AppLockSettings } from './AppLockSettings';
@@ -231,6 +232,7 @@ export function SettingsIndex() {
   const { isNarrowWidth } = useResponsive();
   const [budgetName] = useMetadataPref('budgetName');
   const dispatch = useDispatch();
+  const serverUrl = useServerURL();
 
   if (!isNarrowWidth) {
     return <Navigate to="/settings/general" replace />;
@@ -271,6 +273,18 @@ export function SettingsIndex() {
             <Trans>Switch file</Trans>
           </Button>
         </View>
+        {serverUrl && (
+          <SettingsGroup title={t('Account')}>
+            <SettingsRow
+              title={t('Sign out')}
+              control={
+                <Button onPress={() => void dispatch(signOut())}>
+                  <Trans>Sign out</Trans>
+                </Button>
+              }
+            />
+          </SettingsGroup>
+        )}
         <SettingsNav />
       </View>
     </Page>
