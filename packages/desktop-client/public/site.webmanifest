@@ -1,7 +1,7 @@
 {
-  "name": "Actual",
-  "short_name": "Actual",
-  "description": "A local-first personal finance tool",
+  "name": "Belanjawan Sebenar",
+  "short_name": "Belanjawan",
+  "description": "Alat kewangan peribadi setempat yang mengutamakan privasi",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -70,14 +70,14 @@
     {
       "src": "/screenshot_wide.png",
       "form_factor": "wide",
-      "label": "Actual Budget Homepage",
+      "label": "Laman Utama Belanjawan Sebenar",
       "type": "image/png",
       "sizes": "1280x720"
     },
     {
       "src": "/screenshot_narrow.png",
       "form_factor": "narrow",
-      "label": "Actual Budget Mobile Homepage",
+      "label": "Laman Utama Mudah Alih Belanjawan Sebenar",
       "type": "image/png",
       "sizes": "350x600"
     }

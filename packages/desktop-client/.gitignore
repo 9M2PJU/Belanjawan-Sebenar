@@ -32,8 +32,6 @@ public/data
 public/data-file-index.txt
 public/*.wasm
 
-# translations
-locale/
-
+# translations are committed in this fork (en source keys + ms Malay)
 # service worker build output
 dev-dist

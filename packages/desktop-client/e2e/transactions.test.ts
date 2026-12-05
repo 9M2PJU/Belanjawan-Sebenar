@@ -181,10 +181,10 @@ test.describe('Transactions', () => {
       await expect(autocomplete).toMatchThemeScreenshots();
 
       // Select the active item
-      await page.getByTestId('Usual Expenses-category-group-item').click();
+      await page.getByTestId('Perbelanjaan Biasa-category-group-item').click();
       await filterTooltip.applyButton.click();
 
-      // Assert that there are only transactions with categories in the Usual Expenses group
+      // Assert that there are only transactions with categories in the Perbelanjaan Biasa group
       for (let i = 0; i < 5; i++) {
         await expect(accountPage.getNthTransaction(i).category).toHaveText(
           /^(Savings|Medical|Gift|General|Clothing|Entertainment|Restaurants|Food)$/,
@@ -270,14 +270,14 @@ test.describe('Transactions', () => {
     await accountPage.createSingleTransaction({
       payee: 'Home Depot',
       notes: 'Notes field',
-      category: 'Food',
+      category: 'Makanan & Minuman',
       debit: '12.34',
     });
 
     const transaction = accountPage.getNthTransaction(0);
     await expect(transaction.payee).toHaveText('Home Depot');
     await expect(transaction.notes).toHaveText('Notes field');
-    await expect(transaction.category).toHaveText('Food');
+    await expect(transaction.category).toHaveText('Makanan & Minuman');
     await expect(transaction.debit).toHaveText('12.34');
     await expect(transaction.credit).toHaveText('');
     await expect(page).toMatchThemeScreenshots();
@@ -308,7 +308,7 @@ test.describe('Transactions', () => {
         debit: '333.33',
       },
       {
-        category: 'General',
+        category: 'Perbelanjaan Lain',
         debit: '222.22',
       },
       {
@@ -326,7 +326,7 @@ test.describe('Transactions', () => {
     const secondTransaction = accountPage.getNthTransaction(1);
     await expect(secondTransaction.payee).toHaveText('Krogger');
     await expect(secondTransaction.notes).toHaveText('');
-    await expect(secondTransaction.category).toHaveText('General');
+    await expect(secondTransaction.category).toHaveText('Perbelanjaan Lain');
     await expect(secondTransaction.debit).toHaveText('222.22');
     await expect(secondTransaction.credit).toHaveText('');
 

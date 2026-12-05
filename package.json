@@ -1,16 +1,16 @@
 {
-  "name": "actual",
+  "name": "belanjawan-sebenar",
   "version": "0.0.1",
   "private": true,
-  "description": "A local-first personal finance system",
-  "homepage": "https://github.com/actualbudget/actual/",
+  "description": "Sistem kewangan peribadi setempat yang mengutamakan privasi",
+  "homepage": "https://github.com/9M2PJU/Belanjawan-Sebenar/",
   "bugs": {
-    "url": "https://github.com/actualbudget/actual/issues/"
+    "url": "https://github.com/9M2PJU/Belanjawan-Sebenar/issues/"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git@github.com:actualbudget/actual.git"
+    "url": "git@github.com:9M2PJU/Belanjawan-Sebenar.git"
   },
   "workspaces": {
     "packages": [

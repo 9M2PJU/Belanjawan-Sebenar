@@ -6,9 +6,17 @@ import resourcesToBackend from 'i18next-resources-to-backend';
 
 import { languages } from './languages';
 
+// Playwright runs keep the English source keys so the existing end-to-end
+// suite stays deterministic. Real builds default to Bahasa Melayu.
+const DEFAULT_LANGUAGE = Platform.isPlaywright ? 'en' : 'ms';
+
 export const availableLanguages = Platform.isPlaywright
   ? []
-  : Object.keys(languages).map(path => path.split('/')[2].split('.')[0]);
+  : Object.keys(languages)
+      .map(path => path.split('/')[2].split('.')[0])
+      // Only Bahasa Melayu is exposed. The English file remains the source
+      // of the natural-language keys used for fallback.
+      .filter(language => language === 'ms');
 
 const isLanguageAvailable = (language: string) =>
   Object.hasOwn(languages, `/locale/${language}.json`);
@@ -24,7 +32,7 @@ void i18n
   .use(initReactI18next)
   .use(resourcesToBackend(loadLanguage))
   .init({
-    lng: 'en',
+    lng: DEFAULT_LANGUAGE,
 
     // allow keys to be phrases having `:`, `.`
     nsSeparator: false,
@@ -40,23 +48,17 @@ void i18n
   });
 
 const resolveLanguage = (language: string) => {
-  // English is always available since we use natural-language keys.
-  if (language === 'en') return 'en';
-
-  if (isLanguageAvailable(language)) return language;
-
-  const lowercaseLanguage = language.toLowerCase();
-  if (lowercaseLanguage !== language) {
-    console.info(
-      `Unknown locale ${language}, falling back to ${lowercaseLanguage}`,
-    );
-    return resolveLanguage(lowercaseLanguage);
+  // Bahasa Melayu is the only supported locale. Playwright keeps English.
+  if (language === DEFAULT_LANGUAGE && isLanguageAvailable(DEFAULT_LANGUAGE)) {
+    return DEFAULT_LANGUAGE;
   }
 
-  if (language.includes('-')) {
-    const fallback = language.split('-')[0];
-    console.info(`Unknown locale ${language}, falling back to ${fallback}`);
-    return resolveLanguage(fallback);
+  const lowercaseLanguage = language.toLowerCase();
+  if (
+    lowercaseLanguage === DEFAULT_LANGUAGE &&
+    isLanguageAvailable(DEFAULT_LANGUAGE)
+  ) {
+    return DEFAULT_LANGUAGE;
   }
 
   return undefined;
@@ -65,7 +67,7 @@ const resolveLanguage = (language: string) => {
 export const setI18NextLanguage = (language: string | null) => {
   const defaultLanguages = Array.isArray(navigator.languages)
     ? navigator.languages
-    : [navigator.language || 'en'];
+    : [navigator.language || DEFAULT_LANGUAGE];
   const languagesToTry = language ? [language] : defaultLanguages;
 
   let resolved: string | undefined;
@@ -76,13 +78,13 @@ export const setI18NextLanguage = (language: string | null) => {
   }
 
   if (!resolved) {
-    // Fall back to English
+    // Fall back to Bahasa Melayu.
     console.info(
       language
-        ? `Unknown locale ${language}, falling back to en`
-        : `Unknown locales [${languagesToTry.join(', ')}] falling back to en`,
+        ? `Unknown locale ${language}, falling back to ${DEFAULT_LANGUAGE}`
+        : `Unknown locales [${languagesToTry.join(', ')}] falling back to ${DEFAULT_LANGUAGE}`,
     );
-    resolved = 'en';
+    resolved = DEFAULT_LANGUAGE;
   }
 
   if (resolved === i18n.language) {

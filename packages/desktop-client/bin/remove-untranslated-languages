@@ -2,53 +2,51 @@
 const fs = require('fs');
 const path = require('path');
 
-// Local path to the cloned translations repository
+// This fork ships only the English source keys and the Bahasa Melayu
+// translation. Any other locale file is removed so that the app and the
+// language picker expose a single language.
 const localRepoPath = './packages/desktop-client/locale';
+const KEEP = new Set(['en.json', 'ms.json']);
 
-// Compare JSON files and delete incomplete ones
 const processTranslations = () => {
   try {
     const files = fs.readdirSync(localRepoPath);
-    const enJsonPath = path.join(localRepoPath, 'en.json');
 
+    const enJsonPath = path.join(localRepoPath, 'en.json');
     if (!fs.existsSync(enJsonPath)) {
-      throw new Error('en.json not found in the repository.');
+      throw new Error('en.json not found in the locale directory.');
     }
 
-    const enJson = JSON.parse(fs.readFileSync(enJsonPath, 'utf8'));
-    const enKeysCount = Object.keys(enJson).length;
-
-    console.log(`en.json has ${enKeysCount} keys.`);
-
     files.forEach(file => {
-      if (file === 'en.json' || path.extname(file) !== '.json') return;
-
-      if (file.startsWith('en-')) {
-        console.log(`Keeping ${file} as it's an English language.`);
-        return;
-      }
-
-      const filePath = path.join(localRepoPath, file);
-      const jsonData = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-      const fileKeysCount = Object.keys(jsonData).length;
-
-      // Calculate the percentage of keys present compared to en.json
-      const percentage = (fileKeysCount / enKeysCount) * 100;
-      console.log(
-        `${file} has ${fileKeysCount} keys (${percentage.toFixed(2)}%).`,
-      );
-
-      if (percentage < 50) {
-        fs.unlinkSync(filePath);
-        console.log(`Deleted ${file} due to insufficient keys.`);
-      } else {
-        console.log(`Keeping ${file}.`);
-      }
+      if (!file.endsWith('.json') || KEEP.has(file)) return;
+      fs.unlinkSync(path.join(localRepoPath, file));
+      console.log(`Deleted ${file}.`);
     });
+
+    const msJsonPath = path.join(localRepoPath, 'ms.json');
+    if (!fs.existsSync(msJsonPath)) {
+      console.warn('Warning: ms.json not found. The app will show English keys.');
+    } else {
+      const enKeys = Object.keys(
+        JSON.parse(fs.readFileSync(enJsonPath, 'utf8')),
+      );
+      const msKeys = Object.keys(
+        JSON.parse(fs.readFileSync(msJsonPath, 'utf8')),
+      );
+      const missing = enKeys.filter(key => !msKeys.includes(key));
+      if (missing.length > 0) {
+        console.log(
+          `ms.json is missing ${missing.length} of ${enKeys.length} keys.`,
+        );
+      } else {
+        console.log(`ms.json has all ${enKeys.length} keys.`);
+      }
+    }
 
     console.log('Processing completed.');
   } catch (error) {
     console.error(`Error: ${error.message}`);
+    process.exit(1);
   }
 };
 

@@ -1,8 +1,8 @@
 {
   "name": "desktop-electron",
   "version": "26.12.0",
-  "description": "A simple and powerful personal finance system",
-  "author": "Actual",
+  "description": "Sistem kewangan peribadi yang mudah dan berkuasa",
+  "author": "Belanjawan Sebenar",
   "main": "build/desktop-electron/index.js",
   "scripts": {
     "clean": "rm -rf dist",
@@ -131,12 +131,12 @@
       "artifactName": "${productName}-windows-${arch}.${ext}"
     },
     "appx": {
-      "identityName": "actualbudget.org.ActualBudget",
-      "publisherDisplayName": "actualbudget.org",
-      "displayName": "Actual Budget",
+      "identityName": "my.belanjawansebenar.app",
+      "publisherDisplayName": "Belanjawan Sebenar",
+      "displayName": "Belanjawan Sebenar",
       "publisher": "CN=19454997-90E1-4473-879D-96D6A77A6056"
     },
     "npmRebuild": false
   },
-  "productName": "Actual"
+  "productName": "Belanjawan Sebenar"
 }

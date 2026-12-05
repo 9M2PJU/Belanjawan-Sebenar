@@ -19,7 +19,7 @@ export async function getStartingBalancePayee() {
   let category = await db.first<db.DbCategory>(`
     SELECT * FROM categories
       WHERE is_income = 1 AND
-      LOWER(name) = 'starting balances' AND
+      LOWER(name) IN ('starting balances', 'baki permulaan') AND
       tombstone = 0
   `);
   if (category === null) {

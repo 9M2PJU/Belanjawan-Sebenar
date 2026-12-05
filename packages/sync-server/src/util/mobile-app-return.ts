@@ -8,7 +8,7 @@ export const MOBILE_APP_RETURN_PAGE_HTML = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Actual</title>
+    <title>Belanjawan Sebenar</title>
   </head>
   <body>
     <script>

@@ -16,8 +16,7 @@ vi.mock('i18next', () => {
 vi.mock('./languages', () => ({
   languages: {
     '/locale/en.json': vi.fn(),
-    '/locale/uk.json': vi.fn(),
-    '/locale/pt-BR.json': vi.fn(),
+    '/locale/ms.json': vi.fn(),
   },
 }));
 
@@ -30,60 +29,46 @@ describe('setI18NextLanguage', () => {
 
   afterEach(vi.unstubAllGlobals);
 
-  test('should set system default language when no language is provided', () => {
-    vi.stubGlobal('navigator', { language: 'uk' });
+  test('only exposes Bahasa Melayu', () => {
+    expect(availableLanguages).toEqual(['ms']);
+  });
+
+  test('falls back to Bahasa Melayu when no language is provided', () => {
+    vi.stubGlobal('navigator', { language: 'en-US' });
 
     setI18NextLanguage('');
 
-    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('uk');
+    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('ms');
   });
 
-  test('should set the provided language if it is available', () => {
-    const language = availableLanguages[0];
+  test('sets Bahasa Melayu when it is requested', () => {
+    setI18NextLanguage('ms');
 
-    setI18NextLanguage(language);
-
-    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith(language);
+    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('ms');
   });
 
-  test('should fallback to English if the provided language is unavailable', () => {
+  test('falls back to Bahasa Melayu when the provided language is unavailable', () => {
     vi.spyOn(console, 'info');
 
     setI18NextLanguage('unknown');
 
     expect(console.info).toHaveBeenCalledWith(
-      'Unknown locale unknown, falling back to en',
+      'Unknown locale unknown, falling back to ms',
     );
-    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('en');
+    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('ms');
   });
 
-  test('should successfully use a language with a region code if it is known', () => {
-    const language = 'pt-BR';
+  test('falls back to Bahasa Melayu for a region code', () => {
+    const language = 'ms-MY';
 
     setI18NextLanguage(language);
 
-    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith(language);
+    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('ms');
   });
 
-  test('should fallback to base language if the provided language has an unknown region code', () => {
-    vi.spyOn(console, 'info');
-
-    setI18NextLanguage('uk-ZZ');
-
-    expect(console.info).toHaveBeenCalledWith(
-      'Unknown locale uk-ZZ, falling back to uk-zz',
-    );
-    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('uk');
-  });
-
-  test('should fallback to lowercase language if the provided language has uppercase letters', () => {
-    vi.spyOn(console, 'info');
-
+  test('falls back to Bahasa Melayu for English input', () => {
     setI18NextLanguage('EN');
 
-    expect(console.info).toHaveBeenCalledWith(
-      'Unknown locale EN, falling back to en',
-    );
-    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('en');
+    expect(vi.mocked(i18n).changeLanguage).toHaveBeenCalledWith('ms');
   });
 });

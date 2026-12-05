@@ -75,7 +75,7 @@ test.describe('Budget', () => {
   });
 
   test('right clicking a category group opens context menu', async () => {
-    await budgetPage.rightClickCategoryGroup('Usual Expenses');
+    await budgetPage.rightClickCategoryGroup('Perbelanjaan Biasa');
     const menu = page.getByRole('menu');
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('button', { name: 'Rename' })).toBeVisible();
@@ -90,10 +90,10 @@ test.describe('Budget', () => {
 
       const groupRow = budgetPage.budgetTable
         .getByTestId('row')
-        .filter({ hasText: 'Usual Expenses' });
+        .filter({ hasText: 'Perbelanjaan Biasa' });
       const trigger = groupRow
         .getByRole('button', {
-          name: 'Open budget menu for Usual Expenses group',
+          name: 'Open budget menu for Perbelanjaan Biasa group',
         })
         .first();
       await page.mouse.move(0, 0);

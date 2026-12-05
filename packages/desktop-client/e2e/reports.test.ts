@@ -450,11 +450,11 @@ test.describe('Reports', () => {
 
       const budgetPage = await navigation.goToBudgetPage();
       await budgetPage.goToNextMonth();
-      await budgetPage.setBudgetedAmount('Food', '1200', 0);
+      await budgetPage.setBudgetedAmount('Makanan & Minuman', '1200', 0);
       await budgetPage.goToNextMonth();
-      await budgetPage.setBudgetedAmount('Food', '1200', 0);
+      await budgetPage.setBudgetedAmount('Makanan & Minuman', '1200', 0);
       await budgetPage.goToNextMonth();
-      await budgetPage.setBudgetedAmount('Food', '1200', 0);
+      await budgetPage.setBudgetedAmount('Makanan & Minuman', '1200', 0);
 
       reportsPage = await navigation.goToReportsPage();
       await reportsPage.waitToLoad();
@@ -499,19 +499,19 @@ test.describe('Reports', () => {
         debit: '10.00',
         payee: 'Kroger',
         notes: '#red',
-        category: 'Food',
+        category: 'Makanan & Minuman',
       });
       await accountPage.createSingleTransaction({
         debit: '20.00',
         payee: 'Kroger',
         notes: '#circle',
-        category: 'Food',
+        category: 'Makanan & Minuman',
       });
       await accountPage.createSingleTransaction({
         debit: '30.00',
         payee: 'Kroger',
         notes: '#red #circle',
-        category: 'Food',
+        category: 'Makanan & Minuman',
       });
 
       reportsPage = await navigation.goToReportsPage();

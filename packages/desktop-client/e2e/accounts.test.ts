@@ -36,7 +36,7 @@ test.describe('Accounts', () => {
     const transaction = accountPage.getNthTransaction(0);
     await expect(transaction.payee).toHaveText('Starting Balance');
     await expect(transaction.notes).toHaveText('');
-    await expect(transaction.category).toHaveText('Starting Balances');
+    await expect(transaction.category).toHaveText('Baki Permulaan');
     await expect(transaction.debit).toHaveText('');
     await expect(transaction.credit).toHaveText('100.00');
     await expect(page).toMatchThemeScreenshots();
@@ -497,7 +497,7 @@ test.describe('Accounts', () => {
         account: 'Ally Savings',
         payee: '',
         notes: 'Test Acc Transfer',
-        category: 'Food',
+        category: 'Makanan & Minuman',
         debit: '34.56',
       });
 
@@ -505,7 +505,7 @@ test.describe('Accounts', () => {
         account: 'HSBC',
         payee: '',
         notes: 'Test Acc Transfer',
-        category: 'Food',
+        category: 'Makanan & Minuman',
         credit: '34.56',
       });
 
@@ -578,7 +578,7 @@ test.describe('Accounts', () => {
       await fileChooser.setFiles(join(__dirname, 'data/qif-categories.qif'));
 
       const dialog = page.getByRole('dialog');
-      await expect(dialog.getByText('Food', { exact: true })).toBeVisible();
+      await expect(dialog.getByText('Makanan & Minuman', { exact: true })).toBeVisible();
       await expect(dialog.getByText('Income', { exact: true })).toBeVisible();
 
       await dialog
@@ -591,7 +591,7 @@ test.describe('Accounts', () => {
       const income = accountPage.transactionTableRow.filter({
         hasText: 'QIF Salary',
       });
-      await expect(expense.getByTestId('category')).toHaveText('Food');
+      await expect(expense.getByTestId('category')).toHaveText('Makanan & Minuman');
       await expect(income.getByTestId('category')).toHaveText('Income');
     });
 

@@ -35,17 +35,11 @@ done
 set -- "${POSITIONAL[@]}"
 
 if [ $SKIP_TRANSLATIONS == false ]; then
-  # Get translations
-  echo "Updating translations..."
-  if ! [ -d packages/desktop-client/locale ]; then
-      git clone https://github.com/actualbudget/translations packages/desktop-client/locale
+  echo "Using bundled translations (en + ms)..."
+  if ! [ -f packages/desktop-client/locale/ms.json ]; then
+      echo "Missing packages/desktop-client/locale/ms.json" >&2
+      exit 1
   fi
-
-  pushd packages/desktop-client/locale > /dev/null
-
-  git checkout .
-  git pull
-  popd > /dev/null
   packages/desktop-client/bin/remove-untranslated-languages
 fi
 

@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/actualbudget/actual.git",
+    "url": "git+https://github.com/9M2PJU/Belanjawan-Sebenar.git",
     "directory": "packages/cli"
   },
   "bin": {

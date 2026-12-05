@@ -30,7 +30,7 @@ test.describe('Rules', () => {
     const editRuleModal = await rulesPage.createNewRule();
     await editRuleModal.fill({
       conditions: [{ field: 'payee', op: 'is', value: 'Kroger' }],
-      actions: [{ field: 'category', value: 'General' }],
+      actions: [{ field: 'category', value: 'Perbelanjaan Lain' }],
     });
     await editRuleModal.save();
 
@@ -70,7 +70,7 @@ test.describe('Rules', () => {
       actions: [
         {
           field: 'category',
-          value: 'General',
+          value: 'Perbelanjaan Lain',
         },
       ],
     });
@@ -90,7 +90,7 @@ test.describe('Rules', () => {
 
     const transaction = accountPage.getNthTransaction(0);
     await expect(transaction.payee).toHaveText('Fast Internet');
-    await expect(transaction.category).toHaveText('General');
+    await expect(transaction.category).toHaveText('Perbelanjaan Lain');
     await expect(transaction.debit).toHaveText('12.34');
     await expect(page).toMatchThemeScreenshots();
   });
@@ -113,7 +113,7 @@ test.describe('Rules', () => {
       actions: [
         {
           field: 'category',
-          value: 'General',
+          value: 'Perbelanjaan Lain',
         },
       ],
     });
@@ -160,7 +160,7 @@ test.describe('Rules', () => {
           },
           {
             field: 'category',
-            value: 'Food',
+            value: 'Makanan & Minuman',
           },
         ],
       ],
@@ -191,7 +191,7 @@ test.describe('Rules', () => {
     const secondSplitTransaction = accountPage.getNthTransaction(2);
     await expect(secondSplitTransaction.payee).toHaveText('Ikea');
     await expect(secondSplitTransaction.debit).toHaveText('10.00');
-    await expect(secondSplitTransaction.category).toHaveText('Food');
+    await expect(secondSplitTransaction.category).toHaveText('Makanan & Minuman');
   });
 
   test('right clicking a rule opens context menu', async () => {

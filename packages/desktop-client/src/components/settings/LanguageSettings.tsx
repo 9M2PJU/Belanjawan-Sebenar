@@ -15,6 +15,7 @@ import { SettingsRow } from './SettingsRow';
 
 const languageDisplayNameOverride: { [key: string]: string } = {
   'pt-BR': 'Português (Brasil)',
+  ms: 'Bahasa Melayu',
 };
 
 const languageOptions = (t: TFunction): SelectOption[] =>

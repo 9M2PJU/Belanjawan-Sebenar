@@ -193,19 +193,19 @@ describe('API CRUD operations', () => {
           hidden: false,
           id: 'fc3825fd-b982-4b72-b768-5b30844cf832',
           is_income: false,
-          name: 'Usual Expenses',
+          name: 'Perbelanjaan Biasa',
         }),
         expect.objectContaining({
           hidden: false,
           id: 'a137772f-cf2f-4089-9432-822d2ddc1466',
           is_income: false,
-          name: 'Investments and Savings',
+          name: 'Pelaburan & Simpanan',
         }),
         expect.objectContaining({
           hidden: false,
           id: '2E1F5BDB-209B-43F9-AF2C-3CE28E380C00',
           is_income: true,
-          name: 'Income',
+          name: 'Pendapatan',
         }),
       ]),
     );

@@ -175,11 +175,11 @@ budgetTypes.forEach(budgetType => {
       const budgetPage = await navigation.goToBudgetPage();
 
       await expect(budgetPage.categoryNames).toHaveText([
-        'Food',
+        'Makanan & Minuman',
         'Restaurants',
         'Entertainment',
         'Clothing',
-        'General',
+        'Perbelanjaan Lain',
         'Gift',
         'Medical',
         'Savings',
@@ -188,7 +188,7 @@ budgetTypes.forEach(budgetType => {
         'Mortgage',
         'Water',
         'Power',
-        'Starting Balances',
+        'Baki Permulaan',
         'Misc',
         'Income',
       ]);
@@ -198,12 +198,12 @@ budgetTypes.forEach(budgetType => {
     test('announces the budgeted group amount and confirms copying the group budget', async () => {
       await navigation.goToBudgetPage();
       const trigger = page.getByRole('button', {
-        name: /^Open budget menu for Usual Expenses group/,
+        name: /^Open budget menu for Perbelanjaan Biasa group/,
       });
       const amount = (await trigger.innerText()).trim();
       expect(amount).toMatch(/\d/);
       await expect(trigger).toHaveAccessibleName(
-        `Open budget menu for Usual Expenses group, budgeted ${amount}`,
+        `Open budget menu for Perbelanjaan Biasa group, budgeted ${amount}`,
       );
       await trigger.click();
       await page
@@ -212,7 +212,7 @@ budgetTypes.forEach(budgetType => {
         .click();
       await expect(
         page.getByText(
-          "Usual Expenses budgets have been set to last month's budgeted amounts.",
+          "Perbelanjaan Biasa budgets have been set to last month's budgeted amounts.",
         ),
       ).toBeVisible();
     });

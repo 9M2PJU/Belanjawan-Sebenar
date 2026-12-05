@@ -111,9 +111,9 @@ test.describe('Multiple tabs on one budget', () => {
     // budget it was told about, which must match the coordinator's view
     await hideAndShow(leader);
 
-    await new BudgetPage(leader).setBudgetedAmount('Food', '123');
-    await expect(budgetedAmount(leader, 'Food')).toHaveText('123.00');
-    await expect(budgetedAmount(follower, 'Food')).toHaveText('123.00');
+    await new BudgetPage(leader).setBudgetedAmount('Makanan & Minuman', '123');
+    await expect(budgetedAmount(leader, 'Makanan & Minuman')).toHaveText('123.00');
+    await expect(budgetedAmount(follower, 'Makanan & Minuman')).toHaveText('123.00');
   });
 
   test('transaction edits sync to another tab without refresh', async () => {

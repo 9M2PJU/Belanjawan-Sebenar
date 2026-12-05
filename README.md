@@ -1,83 +1,136 @@
 <p align="center">
-  <img src="/demo.png" alt="Actualbudget" />
+  <img src="/demo.png" alt="Belanjawan Sebenar" />
 </p>
 
-## Getting Started
+# Belanjawan Sebenar
 
-Actual is a local-first personal finance tool. It is 100% free and open-source, written in NodeJS, it has a synchronization element so that all your changes can move between devices without any heavy lifting.
+Belanjawan Sebenar ialah alat kewangan peribadi setempat yang mengutamakan privasi. Ia 100% percuma dan sumber terbuka, ditulis dalam NodeJS, dan menyokong penyegerakan antara peranti.
 
-If you are interested in contributing, or want to know how development works, see our [contributing](https://actualbudget.org/docs/contributing/) document we would love to have you.
+Projek ini ialah fork daripada [Actual Budget](https://github.com/actualbudget/actual) yang diterjemah dan disesuaikan untuk pengguna Malaysia, dengan **Bahasa Melayu sebagai bahasa lalai**.
 
-Want to say thanks? Click the ⭐ at the top of the page.
+- Repositori: https://github.com/9M2PJU/Belanjawan-Sebenar
+- Imej Docker: `ghcr.io/9m2pju/belanjawan-sebenar:latest`
+- Lesen: MIT
 
-## Key Links
+## Ciri utama
 
-- Actual [discord](https://discord.gg/pRYNYr4W5A) community.
-- Actual [Community Documentation](https://actualbudget.org/docs)
-- [Frequently asked questions](https://actualbudget.org/docs/faq)
+- **Bahasa Melayu sebagai lalai.** Hanya `en.json` (kunci sumber) dan `ms.json` (terjemahan Melayu) dihantar.
+- **Kategori lalai untuk Malaysia.** Setiap belanjawan baharu dimulakan dengan kategori yang biasa digunakan di Malaysia.
+- **Setempat dan peribadi.** Data disimpan pada peranti atau pelayan anda sendiri.
+- **Penyegerakan pilihan.** Gunakan pelayan sendiri untuk berkongsi belanjawan antara peranti.
+- **Import penyata bank.** Import CSV, XLSX, OFX/QFX, dan QIF daripada portal perbankan internet Malaysia.
 
-## Installation
+## Kategori lalai
 
-There are four ways to deploy Actual:
+### Perbelanjaan Biasa
+Makanan & Minuman, Pengangkutan, Bil & Utiliti, Perumahan, Insurans & Takaful, Kesihatan, Keluarga & Pendidikan, Barang Rumah, Peribadi, Hiburan & Langganan, Zakat & Sedekah, Hutang & Cukai, Perbelanjaan Lain.
 
-1. One-click deployment [via PikaPods](https://www.pikapods.com/pods?run=actual) (~2.00 $/month) - recommended for non-technical users
-1. Managed hosting [via Fly.io](https://actualbudget.org/docs/install/fly) (~1.50 $/month)
-1. Self-hosted by using [a Docker image](https://actualbudget.org/docs/install/docker)
-1. Local-only apps - [downloadable Windows, Mac and Linux apps](https://actualbudget.org/download/) you can run on your device
+### Pendapatan
+Gaji, Bonus, Komisen, Dividen, Sewa, Pendapatan Lain, Baki Permulaan.
 
-Learn more in the [installation instructions docs](https://actualbudget.org/docs/install/).
+### Pelaburan & Simpanan
+Tabung Kecemasan, ASB / ASNB, Tabung Haji, KWSP, Saham & Unit Amanah, Emas, Pelaburan Lain.
 
-## Ready to Start Budgeting?
+Kategori ini disimpan dalam templat `packages/loot-core/default-db.sqlite` dan `packages/loot-core/src/mocks/files/default-budget-template/db.sqlite`.
 
-Read about [Envelope budgeting](https://actualbudget.org/docs/getting-started/envelope-budgeting) to know more about the idea behind Actual Budget.
+## Bank Sync
 
-### Are you new to budgeting or want to start fresh?
+Actual menyokong penyegerakan bank melalui penyedia serantau:
 
-Check out the community's [Starting Fresh](https://actualbudget.org/docs/getting-started/starting-fresh) guide so you can quickly get up and running!
+| Penyedia | Rantau |
+|---|---|
+| GoCardless | Eropah |
+| Enable Banking | Eropah (PSD2) |
+| SimpleFIN | Amerika Utara |
+| Pluggy.ai | Brazil |
+| Akahu | New Zealand |
 
-### Are you migrating from other budgeting apps?
+Tiada penyedia yang disokong secara lalai yang meliputi bank Malaysia. Untuk pengguna Malaysia, gunakan **Import Penyata Bank** dengan fail CSV, XLSX, OFX/QFX, atau QIF yang dimuat turun daripada portal bank. Jangan masukkan kata laluan perbankan internet ke dalam aplikasi.
 
-Check out the community's [Migration](https://actualbudget.org/docs/migration/) guide to start jumping on the Actual Budget train!
+## Pemasangan dengan Docker
 
-## Documentation
+Imej rasmi fork ini diterbitkan ke GitHub Container Registry:
 
-We have a wide range of documentation on how to use Actual, this is all available in our [Community Documentation](https://actualbudget.org/docs), this includes topics on Budgeting, Account Management, Tips & Tricks and some documentation for developers.
+```bash
+docker pull ghcr.io/9m2pju/belanjawan-sebenar:latest
+```
 
-## Contributing
+Contoh `docker-compose.yml`:
 
-Actual is a community driven product. Learn more about [contributing to Actual](https://actualbudget.org/docs/contributing/).
+```yaml
+services:
+  belanjawan:
+    image: ghcr.io/9m2pju/belanjawan-sebenar:latest
+    container_name: belanjawan
+    restart: unless-stopped
+    ports:
+      - "5006:5006"
+    volumes:
+      - ./data:/data
+```
 
-### Code structure
+Kemudian jalankan:
 
-The Actual app is split up into a few packages:
+```bash
+docker compose up -d
+```
 
-- loot-core - The core application that runs on any platform
-- desktop-client - The desktop UI
-- desktop-electron - The desktop app
+Buka `http://localhost:5006` dan cipta fail belanjawan pertama anda.
 
-More information on the project structure is available in our [community documentation](https://actualbudget.org/docs/contributing/project-details).
+### Sandaran
 
-### Feature Requests
+Semua data belanjawan disimpan dalam direktori `./data`. Sandarkan direktori itu secara berkala:
 
-Current feature requests can be seen [here](https://github.com/actualbudget/actual/issues?q=is%3Aissue+label%3A%22needs+votes%22+sort%3Areactions-%2B1-desc).
-Vote for your favorite requests by reacting :+1: to the top comment of the request.
+```bash
+tar -czf belanjawan-backup-$(date +%F).tar.gz data/
+```
 
-To add new feature requests, open a new Issue of the "Feature Request" type.
+## Pemasangan tanpa Docker
 
-### Translation
+Keperluan:
 
-Make Actual Budget accessible to more people by helping with the [Internationalization](https://actualbudget.org/docs/contributing/i18n/) of Actual. We are using a crowd sourcing tool to manage the translations, see our [Weblate Project](https://hosted.weblate.org/projects/actualbudget/). Weblate proudly supports open-source software projects through their [Libre plan](https://weblate.org/en/hosting/#libre).
+- Node.js 24
+- Yarn 4
 
-<a href="https://hosted.weblate.org/engage/actualbudget/">
-<img src="https://hosted.weblate.org/widget/actualbudget/actual/287x66-grey.png" alt="Translation status" />
-</a>
+```bash
+yarn install
+yarn build:server
+yarn workspace @actual-app/sync-server start
+```
 
-## Sponsors
+Aplikasi akan tersedia di `http://localhost:5006`.
 
-Thanks to our wonderful sponsors who make Actual Budget possible!
+## Pembangunan
 
-<a href="https://www.netlify.com"><img src="https://www.netlify.com/v3/img/components/netlify-color-accent.svg" alt="Deploys by Netlify" /></a>
-<a href="https://depot.dev"><img src="https://depot.dev/badges/built-with-depot.svg" alt="Built with Depot" /></a>
-<a href="https://www.docker.com"><img src="https://www.docker.com/app/uploads/2023/05/symbol_blue-docker-logo.png" alt="Docker" height="48" /></a>
-<a href="https://github.com"><img src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="GitHub" height="48" /></a>
-<a href="https://www.anthropic.com"><img src="https://avatars.githubusercontent.com/u/76263028?s=200&v=4" alt="Anthropic" height="48" /></a>
+```bash
+yarn install
+yarn start
+```
+
+Arahan pembangunan penuh terdapat dalam [dokumentasi komuniti](https://actualbudget.org/docs/contributing/).
+
+Struktur utama:
+
+- `packages/loot-core` - logik teras dan pangkalan data
+- `packages/desktop-client` - antara muka web dan desktop
+- `packages/desktop-electron` - pembalut Electron
+- `packages/sync-server` - pelayan penyegerakan
+- `packages/desktop-client/locale` - fail terjemahan
+
+## Terjemahan
+
+Terjemahan Bahasa Melayu disimpan dalam `packages/desktop-client/locale/ms.json`. Untuk menjana semula kunci sumber Inggeris:
+
+```bash
+yarn generate:i18n
+```
+
+Fail `ms.json` mesti mengandungi semua kunci daripada `en.json`. Skrip `packages/desktop-client/bin/remove-untranslated-languages` akan menyemak dan membuang bahasa lain semasa pembinaan.
+
+## Menyumbang
+
+Sumbangan dialu-alukan. Buka isu atau pull request di [GitHub](https://github.com/9M2PJU/Belanjawan-Sebenar).
+
+## Kredit dan lesen
+
+Projek ini dilesenkan di bawah [MIT](LICENSE.txt). Ia berdasarkan kerja asal [Actual Budget](https://github.com/actualbudget/actual), yang turut dilesenkan di bawah MIT. Terima kasih kepada semua penyumbang Actual Budget.

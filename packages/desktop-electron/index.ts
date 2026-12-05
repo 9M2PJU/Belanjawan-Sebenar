@@ -525,7 +525,7 @@ async function createWindow() {
     y: windowState.y,
     width: windowState.width,
     height: windowState.height,
-    title: 'Actual',
+    title: 'Belanjawan Sebenar',
     webPreferences: {
       nodeIntegration: false,
       nodeIntegrationInWorker: false,

@@ -66,7 +66,7 @@ test.describe('Mobile Transactions', () => {
 - text: 23.42 Payee
 - button "Kroger" [disabled]
 - text: Category
-- button "Food" [disabled]
+- button "Makanan & Minuman" [disabled]
 - button "Split" [disabled]:
   - img
   - text: Split
