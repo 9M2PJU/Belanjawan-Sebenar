@@ -205,15 +205,11 @@ function getBudgetTourSteps({ navigate, budgetType }: TourStepDeps): Step[] {
       content: (
         <Trans>
           Transactions live in accounts, so adding your first account is the
-          best way to get started with {{ appName: 'Belanjawan Sebenar' }}. Click here to
-          add one. You can enter transactions yourself, or{' '}
-          <Link
-            variant="external"
-            to="https://actualbudget.org/docs/advanced/bank-sync"
-          >
-            link the account to your bank
-          </Link>{' '}
-          to import them automatically.
+          best way to get started with {{ appName: 'Belanjawan Sebenar' }}.
+          Income such as Gaji and Bonus is recorded here as a transaction, not
+          typed into the budget page: add an account, click Tambah transaksi
+          and choose the income category. You can also import a CSV, XLSX,
+          OFX/QFX or QIF bank statement.
         </Trans>
       ),
     },

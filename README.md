@@ -21,6 +21,19 @@ Projek ini ialah fork daripada [Actual Budget](https://github.com/actualbudget/a
 - **Penyegerakan pilihan.** Gunakan pelayan sendiri untuk berkongsi belanjawan antara peranti.
 - **Import penyata bank.** Import CSV, XLSX, OFX/QFX, dan QIF daripada portal perbankan internet Malaysia.
 
+## Panduan pantas: memasukkan pendapatan
+
+Pendapatan seperti **Gaji** dan **Bonus** tidak ditaip terus dalam halaman Belanjawan. Jumlah pada baris Pendapatan diambil daripada transaksi sebenar.
+
+1. Buka **Akaun** dan cipta akaun jika belum ada (contohnya `Bank` atau `Tunai`).
+2. Klik **Tambah transaksi**.
+3. Isi tarikh, penerima, jumlah positif (contoh `5000`), dan pilih kategori **Gaji** atau **Bonus**.
+4. Klik **Simpan**.
+5. Buka **Belanjawan**. Jumlah itu muncul dalam lajur **Diterima** dan **Dana tersedia untuk dibelanjakan** bertambah.
+6. Agihkan wang kepada kategori perbelanjaan dengan menekan sel **Dibelanjawankan**.
+
+Dalam mod **Envelope** (lalai), sel Gaji memang tidak boleh ditaip. Jika anda mahu lajur Gaji yang boleh ditaip, tukar **Tetapan → Jenis belanjawan** kepada **Tracking**, tetapi cara ini mengubah keseluruhan tingkah laku belanjawan.
+
 ## Kategori lalai
 
 ### Perbelanjaan Biasa
